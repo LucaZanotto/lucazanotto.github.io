@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca Zanotto, biomedical engineer</title>
+<meta name="description" content="Biomedical engineer in Milan. Projects in movement analysis, medical images and software.">
+<meta name="theme-color" content="#edf1f4">
+<link rel="canonical" href="https://lucazanotto.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luca Zanotto, biomedical engineer">
+<meta property="og:description" content="Projects in movement analysis, medical images and software.">
+<meta property="og:url" content="https://lucazanotto.github.io/">
+<meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="top-name" href="#">Luca Zanotto</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="intro">
+    <div class="hero-stage">
+      <div class="hero-text">
+        <h1 id="intro">I’m Luca, a biomedical engineer. I study how people move.</h1>
+        <p>At Politecnico di Milano I worked on clinical gait analysis and medical images. Now I’m at Accenture in Milan, where I help organisations make sense of their data and take up new tools.</p>
+      </div>
+      <canvas id="walker" role="img" aria-label="Animated side view of a person walking, drawn as dots on the joints, with earlier positions of the legs fading behind"></canvas>
+    </div>
+
+    <div class="lab">
+      <div class="curves" id="curves" role="slider" tabindex="0" aria-label="Position in the stride" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <figure data-joint="hip"><figcaption>Hip <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+        <figure data-joint="knee"><figcaption>Knee <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+        <figure data-joint="ankle"><figcaption>Ankle <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+      </div>
+      <div class="lab-foot">
+        <button type="button" id="play">Pause</button>
+        <p>One stride of a typical adult, redrawn from joint angles. No patient data here. <span class="r">Right leg in blue</span>, <span class="l">left leg in red</span>. Drag across the curves to move through it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="block">
+    <h2>Projects</h2>
+
+    <div class="group">
+      <h3>Movement and medical data</h3>
+
+      <article>
+        <h4>Classifying gait in cerebral palsy and Down syndrome</h4>
+        <p class="meta">Master’s thesis at MovLab, Politecnico di Milano, 2025</p>
+        <p>Motion capture records dozens of variables for every step, and reading them takes time and experience. I built a pipeline that cleans the recordings, describes each walk with features such as joint ranges, timing and left-right symmetry, and compares several classifiers at telling clinical groups and controls apart.</p>
+        <p>A paper is in preparation, so the results are not here yet.</p>
+        <p class="tools">Python, scikit-learn, optoelectronic motion capture</p>
+      </article>
+
+      <article>
+        <h4>The ankle in ballet</h4>
+        <p class="meta">Bachelor’s thesis, Politecnico di Milano, 2023</p>
+        <p>How does the ankle move in a plié, a grand plié and a tendu, and what changes with training? I analysed recordings from wearable inertial sensors on dancers ranging from amateurs to the La Scala Academy, looking for a reference that could help technique and prevent injuries.</p>
+        <p class="tools">MATLAB, inertial sensors</p>
+        <p><a href="https://ieeexplore.ieee.org/document/10164042">Read the paper on IEEE Xplore</a></p>
+      </article>
+
+      <article>
+        <h4>A basketball free throw in 3D</h4>
+        <p class="meta">University project</p>
+        <p>Two synchronised cameras and a set of markers on the body, instead of a motion capture lab. I reconstructed the shot in Mokka, then used OpenSim to compare a standard free throw with one taken with a raised leg.</p>
+        <p class="tools">Mokka, OpenSim</p>
+      </article>
+
+      <article>
+        <h4>Outlining the vocal tract in MRI</h4>
+        <p class="meta">University project</p>
+        <p>A neural network that marks lips, soft palate, tongue and the structures around them in MRI images. I trained a U-Net on annotated scans and checked how closely it followed the anatomy.</p>
+        <p class="tools">Python, TensorFlow, Keras</p>
+      </article>
+    </div>
+
+    <div class="group">
+      <h3>Software</h3>
+
+      <article>
+        <h4>PharmaRoster</h4>
+        <p class="meta">Relate by Neo4j Hackathon, 2026</p>
+        <p>A planning assistant for an invented pharmacy chain. A solver fills a month of shifts across 12 pharmacies, the rules live in a graph database, and an AI agent explains each choice by following the links between people, places and rules. All the data is synthetic.</p>
+        <p class="tools">Python, graph database, Cypher, Streamlit</p>
+        <p><a href="https://github.com/LucaZanotto/pharmaroster">See the code on GitHub</a></p>
+      </article>
+
+      <article>
+        <h4>Daily Games Hub</h4>
+        <p class="meta">Personal project, 2026</p>
+        <p>Six small browser games about words, numbers, logic and geography. There is a new challenge every day, the same for everyone, in Italian and English. They are free and need no account.</p>
+        <p class="tools">HTML, CSS, JavaScript</p>
+        <p><a href="https://dailygames-hub.github.io/">Play today’s games</a></p>
+      </article>
+    </div>
+
+    <div class="group">
+      <h3>Smaller university projects</h3>
+      <ul class="small">
+        <li><strong>Heart ventricles in MRI.</strong> Automatic outlines with image processing in MATLAB.</li>
+        <li><strong>Sleep stages from EEG.</strong> Signal processing in MATLAB to build the hypnogram of a night.</li>
+        <li><strong>Urban flood prediction.</strong> Machine learning on city layout and rainfall records.</li>
+        <li><strong>Federated learning for hospitals.</strong> A mock-up with views for patients, clinicians and technicians, without real data.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience" class="block">
+    <h2>Experience and studies</h2>
+    <dl class="path">
+      <div>
+        <dt>Feb 2026 to now</dt>
+        <dd>
+          <strong>Accenture, Data &amp; AI, Milan</strong>
+          <p>Data Engineering, Management &amp; Governance Analyst, after starting as an intern. I work on data modelling and knowledge graphs, and I support projects by studying how teams work, weighing where AI or automation would help, and keeping plans and documentation in order.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>2023 to 2025</dt>
+        <dd><strong>MSc in Biomedical Engineering, Politecnico di Milano</strong><p>Information Bioengineering track. Final grade 110/110.</p></dd>
+      </div>
+      <div>
+        <dt>2019 to 2023</dt>
+        <dd><strong>BSc in Biomedical Engineering, Politecnico di Milano</strong><p>Final grade 97/110.</p></dd>
+      </div>
+      <div>
+        <dt>2026</dt>
+        <dd><strong>Stardog certifications</strong><p>Certified Designer and Certified Solution Architect, on knowledge graphs.</p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="contact" class="block contact">
+    <img src="img/luca.jpg" width="480" height="600" alt="Luca Zanotto, smiling, in a white shirt" loading="lazy">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I live in Milan and speak Italian and English. I’m always happy to talk about movement, medical technology, or what happens when a new tool meets the people who have to use it.</p>
+      <ul class="links">
+        <li><a href="mailto:luca1.zanotto@gmail.com">luca1.zanotto@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/luca-zanotto-3a8454234/">LinkedIn</a></li>
+        <li><a href="https://github.com/LucaZanotto">GitHub</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script src="js/walker.js" defer></script>
+</body>
+</html>
