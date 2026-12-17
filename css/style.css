@@ -108,6 +108,13 @@ h3{font-weight:700; font-size:clamp(1.3rem,2vw,1.5rem); line-height:1.25; letter
 .text > p + p{margin-top:.9rem}
 .text .lead{font-size:clamp(1.3rem,2.1vw,1.6rem); line-height:1.35; text-wrap:balance}
 .text > h3{margin-top:2rem}
+.text ul{margin-top:1.2rem; padding-left:1.15rem}
+.text li + li{margin-top:.6rem}
+.text li::marker{color:var(--right)}
+.text > ul:first-child{margin-top:0}
+.text ul + .tools{margin-top:1rem}
+.case .lead{font-size:clamp(1.2rem,1.8vw,1.4rem)}
+.case{padding-top:clamp(3.5rem,7vw,5rem)}
 .list article + article{margin-top:2.6rem}
 article p{margin-top:.7rem}
 article .meta{margin-top:.2rem; color:var(--soft)}
