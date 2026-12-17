@@ -113,7 +113,7 @@ h3{font-weight:700; font-size:clamp(1.3rem,2vw,1.5rem); line-height:1.25; letter
 .text li::marker{color:var(--right)}
 .text > ul:first-child{margin-top:0}
 .text ul + .tools{margin-top:1rem}
-.case .lead{font-size:clamp(1.2rem,1.8vw,1.4rem)}
+.case ul{margin-top:.2rem}
 .case{padding-top:clamp(3.5rem,7vw,5rem)}
 .list article + article{margin-top:2.6rem}
 article p{margin-top:.7rem}
