@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=aced104">
+<link rel="stylesheet" href="css/style.css?v=adcccd7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,8 +87,28 @@
   </section>
 
   <section class="block split">
+    <div class="side"><h2>Medical device certification</h2><p>Course and exam</p></div>
+    <div class="text">
+      <p>How a medical device reaches the market in Europe, and what happens after: the Medical Device Regulation (MDR 2017/745), quality management (ISO 13485), risk analysis (ISO 14971), the technical file, clinical evaluation and post-market follow-up.</p>
+    </div>
+  </section>
+
+  <section class="block split">
     <div class="side"><h2>Course projects</h2></div>
     <div class="text list">
+      <article>
+        <h3>A modular healthcare facility for the 2026 Winter Olympics</h3>
+        <p class="meta">Group project, 2025</p>
+        <p>A temporary facility in Bormio, made of container modules that can be moved and used again. We chose the site and the spaces: eight outpatient rooms, an emergency room, and separate routes for the public, staff, ambulances and supplies, in 349 square metres. The estimated cost is about 500,000 euros.</p>
+        <img src="img/facility-layout.jpg" width="1400" height="670" alt="3D cutaway of the facility: a central corridor with outpatient rooms on both sides, the waiting area in yellow and the emergency room in red" loading="lazy">
+        <p class="tools">AutoCAD, SketchUp</p>
+      </article>
+      <article>
+        <h3>Heart risk in athletes, without moving their data</h3>
+        <p class="meta">Group project, 2025</p>
+        <p>The idea: four Olympic sites train one model together, and each keeps its athletes’ data. We set up the training with Flower, studied what the EU AI Act and the Medical Device Regulation ask of such software (high risk, class IIa), and built a mock-up with views for patients, medical staff and technicians.</p>
+        <p class="tools">Python, Flower, federated learning</p>
+      </article>
       <article>
         <h3>A basketball free throw in 3D</h3>
         <p>Two synchronised cameras and a set of markers on the body, instead of a motion capture lab. I reconstructed the shot in Mokka, then used OpenSim to compare a standard free throw with one taken with a raised leg.</p>
@@ -100,19 +120,16 @@
         <p class="tools">Python, TensorFlow, Keras</p>
       </article>
       <article>
-        <h3>Heart ventricles in MRI</h3>
-        <p>Automatic outlines of the ventricles with classic image processing, to help measure the heart.</p>
+        <h3>Left ventricle in cardiac MRI</h3>
+        <p class="meta">Group project, 2023/24</p>
+        <p>A MATLAB program that finds the left ventricle in 20 frames of a heartbeat and estimates its volume. The overlap with the manual outline was good (mean Dice 0.8), but the volume was off by 31% on average, mostly when the heart contracts: small muscles inside the ventricle confuse the method.</p>
+        <img src="img/ventricle-steps.png" width="1216" height="200" alt="From the MRI image to the final outline, in five steps" loading="lazy">
         <p class="tools">MATLAB</p>
       </article>
       <article>
         <h3>Sleep stages from EEG</h3>
         <p>From the electrical activity of the brain during a night to its hypnogram, the chart that shows how sleep stages follow one another.</p>
         <p class="tools">MATLAB, signal processing</p>
-      </article>
-      <article>
-        <h3>Federated learning for hospitals</h3>
-        <p>A mock-up of a platform where hospitals train a model together without sharing their data, with views for patients, clinicians and technicians.</p>
-        <p class="tools">Python, prototype without real data</p>
       </article>
       <article>
         <h3>Urban flood prediction</h3>

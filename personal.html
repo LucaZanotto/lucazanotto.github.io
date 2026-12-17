@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=aced104">
+<link rel="stylesheet" href="css/style.css?v=adcccd7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,21 @@
       <p>You ask in plain language and an AI agent answers by following the links in the graph, for example why a colleague in Milan can’t cover a shift in Verona. The agent decides what to do, but it never invents a shift: the solver does the assigning.</p>
       <p class="tools">Python, graph database, Cypher, Streamlit</p>
       <p><a href="https://github.com/LucaZanotto/pharmaroster">See the code on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side">
+      <h2>Sorting heartbeats</h2>
+      <p>2026</p>
+    </div>
+    <div class="text">
+      <p class="lead">Can a neural network tell a normal heartbeat from an unusual one?</p>
+      <p>I compared three networks on about 109,000 single heartbeats from the public MIT-BIH collection, divided into five classes.</p>
+      <div class="beats"><figure><svg viewBox="0 0 116 80" aria-hidden="true"><path d="M0 9.8L4 46.5L8 63.8L12 63.0L16 63.0L20 61.6L24 60.9L28 60.2L32 60.2L36 59.4L40 58.7L44 57.3L48 56.6L52 55.8L56 55.1L60 55.1L64 54.4L68 54.4L72 55.1L76 55.1L80 55.8L84 56.6L88 56.6L92 57.3L96 58.0L100 58.0L104 58.0L108 58.0L112 57.3L116 57.3"/></svg><figcaption>Normal</figcaption></figure><figure><svg viewBox="0 0 116 80" aria-hidden="true"><path d="M0 11.2L4 55.8L8 65.9L12 63.8L16 60.2L20 60.2L24 56.6L28 54.4L32 54.4L36 53.7L40 53.0L44 52.2L48 51.5L52 50.8L56 49.4L60 47.9L64 46.5L68 45.0L72 45.0L76 46.5L80 48.6L84 50.8L88 51.5L92 52.2L96 53.7L100 55.1L104 55.1L108 55.8L112 56.6L116 57.3"/></svg><figcaption>Supraventricular</figcaption></figure><figure><svg viewBox="0 0 116 80" aria-hidden="true"><path d="M0 32.8L4 38.6L8 49.4L12 50.1L16 51.5L20 53.7L24 53.0L28 53.0L32 52.2L36 51.5L40 51.5L44 50.8L48 50.1L52 49.4L56 48.6L60 47.9L64 47.2L68 47.2L72 47.2L76 47.2L80 47.9L84 47.9L88 48.6L92 48.6L96 49.4L100 49.4L104 49.4L108 49.4L112 49.4L116 49.4"/></svg><figcaption>Ventricular</figcaption></figure><figure><svg viewBox="0 0 116 80" aria-hidden="true"><path d="M0 9.8L4 29.9L8 61.6L12 65.2L16 68.1L20 68.8L24 69.5L28 70.2L32 70.2L36 70.2L40 68.8L44 67.4L48 65.2L52 62.3L56 58.7L60 57.3L64 56.6L68 57.3L72 58.0L76 59.4L80 60.9L84 60.9L88 60.9L92 60.2L96 57.3L100 53.7L104 50.8L108 49.4L112 48.6L116 49.4"/></svg><figcaption>Fusion</figcaption></figure><figure><svg viewBox="0 0 116 80" aria-hidden="true"><path d="M0 13.4L4 32.1L8 41.4L12 49.4L16 58.0L20 65.9L24 66.6L28 63.0L32 57.3L36 53.7L40 52.2L44 50.1L48 47.9L52 46.5L56 45.8L60 44.3L64 43.6L68 41.4L72 39.3L76 37.8L80 37.1L84 36.4L88 37.8L92 39.3L96 42.2L100 44.3L104 45.8L108 47.2L112 47.9L116 47.9"/></svg><figcaption>Other</figcaption></figure></div>
+      <p class="caption">The average beat of each class, from up to 400 examples.</p>
+      <p>More than 80% of the beats are normal, so a model could look good by ignoring the rare ones. I used macro F1, which gives every class the same weight. The best network, a residual one, reached 0.89 on the test set.</p>
+      <p class="tools">Python, PyTorch</p>
     </div>
   </section>
 </main>

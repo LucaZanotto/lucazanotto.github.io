@@ -118,6 +118,12 @@ h3{font-weight:700; font-size:clamp(1.3rem,2vw,1.5rem); line-height:1.25; letter
 .list article + article{margin-top:2.6rem}
 article p{margin-top:.7rem}
 article .meta{margin-top:.2rem; color:var(--soft)}
+article img{display:block; width:100%; height:auto; margin-top:1.1rem}
+.beats{display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; margin-top:1.4rem}
+.beats path{fill:none; stroke:var(--right); stroke-width:2; vector-effect:non-scaling-stroke; stroke-linejoin:round}
+.beats svg{display:block; width:100%}
+.beats figcaption{font-size:.95rem; margin-top:.3rem}
+.text .caption{margin-top:.5rem}
 .tools{color:var(--soft); font-size:1rem}
 
 .foot{margin-top:clamp(5rem,10vw,7.5rem); padding:clamp(2.5rem,5vw,3.5rem) var(--gutter) clamp(3rem,6vw,4.5rem); border-top:1.5px solid var(--line)}
@@ -131,6 +137,7 @@ article .meta{margin-top:.2rem; color:var(--soft)}
   .curves{gap:.9rem}
   .curves svg{height:5rem}
   .lab-foot{flex-direction:column; gap:.8rem}
+  .beats{grid-template-columns:repeat(2,1fr)}
   .work-hero,.split{display:block}
   .intro-text,.doors{grid-template-columns:1fr}
   .doors{gap:3rem}
