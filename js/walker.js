@@ -55,6 +55,20 @@
   // distance covered in one cycle, from how fast the standing ankle moves back
   const STRIDE = (leg(12).ankle[0] - leg(42).ankle[0]) / 0.30;
 
+  // small still version for the home page
+  const mini = document.getElementById('mini-walk');
+  if (mini) {
+    const S = 158, g = 148, END = 259;
+    let out = '';
+    for (let q = 0; q <= END; q += 7) for (const [off, col] of [[50, '#cc3340'], [0, '#1c5bb8']]) {
+      const l = leg(q + off), hy = hipY(q), x = 18 + q / 100 * STRIDE * S, o = q / END;
+      const P = ([a, b]) => `${(x + a * S).toFixed(1)} ${(g - (hy - b) * S * 1.6).toFixed(1)}`;
+      out += `<path d="M${P([0, 0])}L${P(l.knee)}L${P(l.ankle)}L${P(l.toe)}" fill="none" stroke="${col}" stroke-width="${q === END ? 2.5 : 1}" opacity="${(0.08 + 0.55 * o * o).toFixed(2)}"/>`;
+    }
+    mini.innerHTML = out;
+    return;
+  }
+
   const css = getComputedStyle(document.documentElement);
   const C = k => css.getPropertyValue(k).trim();
   const RIGHT = C('--right'), LEFT = C('--left'), INK = C('--ink'), LINE = C('--line');

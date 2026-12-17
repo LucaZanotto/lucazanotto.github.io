@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University projects, Luca Zanotto</title>
+<meta name="description" content="Theses and projects in biomedical engineering at Politecnico di Milano: gait analysis, dance, basketball, medical images and signals.">
+<meta name="theme-color" content="#edf1f4">
+<link rel="canonical" href="https://lucazanotto.github.io/university.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="University projects, Luca Zanotto">
+<meta property="og:description" content="Theses and projects in biomedical engineering at Politecnico di Milano: gait analysis, dance, basketball, medical images and signals.">
+<meta property="og:url" content="https://lucazanotto.github.io/university.html">
+<meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="top-name" href="./">Luca Zanotto</a>
+  <nav aria-label="Pages">
+    <a href="./">Home</a>
+    <a href="university.html" aria-current="page">University</a>
+    <a href="work.html">Work</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="intro">
+    <div class="hero-stage">
+      <div class="hero-text">
+        <h1 id="intro">At university I studied how people move.</h1>
+        <p>Biomedical engineering at Politecnico di Milano, from a bachelor’s thesis on dancers to a master’s thesis on people with cerebral palsy and Down syndrome.</p>
+      </div>
+      <canvas id="walker" role="img" aria-label="Animated side view of a person walking, drawn as dots on the joints, with earlier positions of the legs fading behind"></canvas>
+    </div>
+
+    <div class="lab">
+      <div class="curves" id="curves" role="slider" tabindex="0" aria-label="Position in the stride" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <figure data-joint="hip"><figcaption>Hip <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+        <figure data-joint="knee"><figcaption>Knee <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+        <figure data-joint="ankle"><figcaption>Ankle <output></output></figcaption><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+      </div>
+      <div class="lab-foot">
+        <button type="button" id="play">Pause</button>
+        <p>One stride of a typical adult, redrawn from joint angles. No patient data here. <span class="r">Right leg in blue</span>, <span class="l">left leg in red</span>. Drag across the curves to move through it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side">
+      <h2>Master’s thesis</h2>
+      <p>MovLab, 2025<br>Supervisor: Prof. Manuela Galli</p>
+    </div>
+    <div class="text">
+      <p class="lead">Can a computer recognise a walking pattern linked to cerebral palsy or Down syndrome, starting from a gait analysis?</p>
+      <h3>Recording a walk</h3>
+      <p>In a movement analysis laboratory, small reflective markers are placed on the body and cameras follow them while the person walks. From their positions you get joint angles like the curves at the top of this page, for every joint and every stride.</p>
+      <h3>Turning it into numbers</h3>
+      <p>Reading all those curves takes time and experience. I wrote a pipeline that cleans the recordings and describes each walk with features: how much each joint moves, how long each phase lasts, how similar left and right are.</p>
+      <h3>Telling groups apart</h3>
+      <p>I then selected the most useful features, trained several classifiers on clinical groups and controls, and compared them under the same conditions. The aim is a tool that could support clinicians, not replace them.</p>
+      <p>A paper is in preparation, so the results are not here yet.</p>
+      <p class="tools">Python, scikit-learn, optoelectronic motion capture</p>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side">
+      <h2>Bachelor’s thesis</h2>
+      <p>2023<br>Supervisor: Prof. Paola Saccomandi</p>
+    </div>
+    <div class="text">
+      <p class="lead">How does the ankle move in a plié, a grand plié and a tendu, and what changes with training?</p>
+      <p>I analysed recordings from wearable inertial sensors on dancers ranging from amateurs to the La Scala Academy, looking for a reference that could help technique and prevent injuries. The work became a paper in the proceedings of IEEE MetroLivEnv 2023.</p>
+      <p class="tools">MATLAB, inertial sensors</p>
+      <p><a href="https://ieeexplore.ieee.org/document/10164042">Read the paper on IEEE Xplore</a></p>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side"><h2>Course projects</h2></div>
+    <div class="text list">
+      <article>
+        <h3>A basketball free throw in 3D</h3>
+        <p>Two synchronised cameras and a set of markers on the body, instead of a motion capture lab. I reconstructed the shot in Mokka, then used OpenSim to compare a standard free throw with one taken with a raised leg.</p>
+        <p class="tools">Mokka, OpenSim</p>
+      </article>
+      <article>
+        <h3>Outlining the vocal tract in MRI</h3>
+        <p>A neural network that marks lips, soft palate, tongue and the structures around them in MRI images. I trained a U-Net on annotated scans and checked how closely it followed the anatomy.</p>
+        <p class="tools">Python, TensorFlow, Keras</p>
+      </article>
+      <article>
+        <h3>Heart ventricles in MRI</h3>
+        <p>Automatic outlines of the ventricles with classic image processing, to help measure the heart.</p>
+        <p class="tools">MATLAB</p>
+      </article>
+      <article>
+        <h3>Sleep stages from EEG</h3>
+        <p>From the electrical activity of the brain during a night to its hypnogram, the chart that shows how sleep stages follow one another.</p>
+        <p class="tools">MATLAB, signal processing</p>
+      </article>
+      <article>
+        <h3>Federated learning for hospitals</h3>
+        <p>A mock-up of a platform where hospitals train a model together without sharing their data, with views for patients, clinicians and technicians.</p>
+        <p class="tools">Python, prototype without real data</p>
+      </article>
+      <article>
+        <h3>Urban flood prediction</h3>
+        <p>Several machine learning models compared on city layout, rainfall history and past floods, to estimate where water is likely to cause trouble.</p>
+        <p class="tools">Python, scikit-learn</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side"><h2>Degrees</h2></div>
+    <div class="text">
+      <p><strong>MSc in Biomedical Engineering</strong>, Information Bioengineering, 2023 to 2025. Final grade 110/110.</p>
+      <p><strong>BSc in Biomedical Engineering</strong>, 2019 to 2023. Final grade 97/110.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="foot">
+  <h2>Get in touch</h2>
+  <ul class="links">
+    <li><a href="mailto:luca1.zanotto@gmail.com">luca1.zanotto@gmail.com</a></li>
+    <li><a href="tel:+393427550489">+39 342 7550489</a></li>
+    <li><a href="https://www.linkedin.com/in/luca-zanotto-3a8454234/">LinkedIn</a></li>
+    <li><a href="https://github.com/LucaZanotto">GitHub</a></li>
+  </ul>
+</footer>
+
+<script src="js/walker.js" defer></script>
+</body>
+</html>
