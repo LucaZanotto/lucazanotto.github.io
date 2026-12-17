@@ -55,25 +55,11 @@
   // distance covered in one cycle, from how fast the standing ankle moves back
   const STRIDE = (leg(12).ankle[0] - leg(42).ankle[0]) / 0.30;
 
-  // small still version for the home page
-  const mini = document.getElementById('mini-walk');
-  if (mini) {
-    const S = 158, g = 148, END = 259;
-    let out = '';
-    for (let q = 0; q <= END; q += 7) for (const [off, col] of [[50, '#cc3340'], [0, '#1c5bb8']]) {
-      const l = leg(q + off), hy = hipY(q), x = 18 + q / 100 * STRIDE * S, o = q / END;
-      const P = ([a, b]) => `${(x + a * S).toFixed(1)} ${(g - (hy - b) * S * 1.6).toFixed(1)}`;
-      out += `<path d="M${P([0, 0])}L${P(l.knee)}L${P(l.ankle)}L${P(l.toe)}" fill="none" stroke="${col}" stroke-width="${q === END ? 2.5 : 1}" opacity="${(0.08 + 0.55 * o * o).toFixed(2)}"/>`;
-    }
-    mini.innerHTML = out;
-    return;
-  }
-
   const css = getComputedStyle(document.documentElement);
   const C = k => css.getPropertyValue(k).trim();
   const RIGHT = C('--right'), LEFT = C('--left'), INK = C('--ink'), LINE = C('--line');
 
-  const canvas = document.getElementById('walker'), ctx = canvas.getContext('2d');
+  const canvas = document.getElementById('walker'), small = 'small' in canvas.dataset, ctx = canvas.getContext('2d');
   let W = 0, H = 0;
   function size() {
     const r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
@@ -85,15 +71,17 @@
   function draw(phase) {
     ctx.clearRect(0, 0, W, H);
     const narrow = W < 760;
-    const S = narrow ? Math.min(300, H * 0.93) : Math.min(H * 0.86, W * 0.36, 450); // body height in px
-    const ground = H - 14, x0 = narrow ? W * 0.68 : W * 0.79;
+    const S = small ? H * 0.93 : narrow ? Math.min(300, H * 0.93) : Math.min(H * 0.86, W * 0.36, 450); // body height in px
+    const ground = H - (small ? 2 : 14), x0 = small ? W * 0.74 : narrow ? W * 0.68 : W * 0.79;
     const P = (o, pt, hy) => [o + pt[0] * S, ground - (hy - pt[1]) * S];
 
-    ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(0, ground + 1); ctx.lineTo(W, ground + 1); ctx.stroke();
+    if (!small) {
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, ground + 1); ctx.lineTo(W, ground + 1); ctx.stroke();
+    }
 
     // earlier positions of both legs, left standing where they happened
-    const step = 5, first = Math.floor(phase / step) * step;
+    const step = small ? 8 : 5, first = Math.floor(phase / step) * step;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (let q = first; q > first - 420; q -= step) {
       const back = (phase - q) / 100 * STRIDE * S, o = x0 - back;
@@ -125,7 +113,7 @@
       ctx.fillStyle = col;
       for (const p of pts) { const q = P(x0, p, hy); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7); ctx.fill(); }
     };
-    const R = Math.max(4, S * 0.0125), hip = [0, 0], head = [0.028, -0.4];
+    const R = Math.max(small ? 3 : 4, S * 0.0125), hip = [0, 0], head = [0.028, -0.4];
     const [le, lw] = arm(phase, -1), [re, rw] = arm(phase, 1);
     limb([sh, le, lw], LEFT, 1.5); dots([le, lw], LEFT, R * 0.85);
     limb([hip, far.knee, far.ankle, far.toe], LEFT, 2.5); limb([far.ankle, far.heel], LEFT, 2.5);
@@ -135,6 +123,24 @@
     dots([near.knee, near.ankle, near.heel, near.toe], RIGHT, R);
     limb([sh, re, rw], RIGHT, 1.5); dots([re, rw], RIGHT, R * 0.85);
     dots([hip, sh], INK, R); dots([head], INK, R * 2.1);
+  }
+
+  // on the home page: no curves, it walks a little when it appears and again on hover
+  if (small) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, door = canvas.closest('a');
+    let p = 97, left = 0, hover = false, prev = 0, running = false;
+    const go = t => {
+      const dt = Math.min(50, t - prev); prev = t;
+      p += dt / 2300 * 100; left -= dt; draw(p);
+      if (hover || left > 0) requestAnimationFrame(go); else running = false;
+    };
+    const start = () => { if (!still && !running) { running = true; requestAnimationFrame(t => { prev = t; go(t); }); } };
+    size(); draw(p);
+    addEventListener('resize', () => { size(); draw(p); });
+    door.addEventListener('pointerenter', () => { hover = true; start(); });
+    door.addEventListener('pointerleave', () => { hover = false; });
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); left = 4600; start(); } }, { threshold: .6 }).observe(canvas);
+    return;
   }
 
   // curves

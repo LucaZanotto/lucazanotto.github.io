@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal projects, Luca Zanotto</title>
+<meta name="description" content="Things Luca Zanotto builds in his own time, starting with PharmaRoster, a shift planning assistant on synthetic data.">
+<meta name="theme-color" content="#edf1f4">
+<link rel="canonical" href="https://lucazanotto.github.io/personal.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal projects, Luca Zanotto">
+<meta property="og:description" content="Things Luca Zanotto builds in his own time, starting with PharmaRoster, a shift planning assistant on synthetic data.">
+<meta property="og:url" content="https://lucazanotto.github.io/personal.html">
+<meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="top-name" href="./">Luca Zanotto</a>
+  <nav aria-label="Pages">
+    <a href="./">Home</a>
+    <a href="university.html">University</a>
+    <a href="work.html">Work</a>
+    <a href="personal.html" aria-current="page">Personal</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="work-hero" aria-labelledby="intro">
+    <div class="work-text">
+      <h1 id="intro">In my own time I build things to learn how they work.</h1>
+    </div>
+    <div class="graph-box roster">
+      <svg viewBox="0 0 560 300" aria-hidden="true"><circle cx="40" cy="40" r="13" fill="#15222c"/><circle cx="120" cy="40" r="13" fill="#15222c"/><circle cx="200" cy="40" r="4.2" fill="#8fa2b0"/><circle cx="280" cy="40" r="13" fill="#15222c"/><circle cx="360" cy="40" r="13" fill="#15222c"/><circle cx="440" cy="40" r="4.2" fill="#8fa2b0"/><circle cx="520" cy="40" r="4.2" fill="#8fa2b0"/><circle cx="40" cy="95" r="4.2" fill="#8fa2b0"/><circle cx="120" cy="95" r="13" fill="#15222c"/><circle cx="200" cy="95" r="13" fill="#15222c"/><circle cx="280" cy="95" r="4.2" fill="#8fa2b0"/><circle cx="360" cy="95" r="13" fill="#15222c"/><circle cx="440" cy="95" r="13" fill="#15222c"/><circle cx="520" cy="95" r="4.2" fill="#8fa2b0"/><circle cx="40" cy="150" r="13" fill="#15222c"/><circle cx="120" cy="150" r="4.2" fill="#8fa2b0"/><circle cx="200" cy="150" r="13" fill="#15222c"/><circle cx="280" cy="150" r="13" fill="none" stroke="#cc3340" stroke-width="2"/><circle cx="360" cy="150" r="4.2" fill="#8fa2b0"/><circle cx="440" cy="150" r="4.2" fill="#8fa2b0"/><circle cx="520" cy="150" r="13" fill="#15222c"/><circle cx="40" cy="205" r="4.2" fill="#8fa2b0"/><circle cx="120" cy="205" r="13" fill="#15222c"/><circle cx="200" cy="205" r="4.2" fill="#8fa2b0"/><circle cx="280" cy="205" r="16.2" fill="#1c5bb8"/><circle cx="360" cy="205" r="4.2" fill="#8fa2b0"/><circle cx="440" cy="205" r="13" fill="#15222c"/><circle cx="520" cy="205" r="13" fill="#15222c"/><circle cx="40" cy="260" r="13" fill="#15222c"/><circle cx="120" cy="260" r="4.2" fill="#8fa2b0"/><circle cx="200" cy="260" r="13" fill="#15222c"/><circle cx="280" cy="260" r="4.2" fill="#8fa2b0"/><circle cx="360" cy="260" r="13" fill="#15222c"/><circle cx="440" cy="260" r="13" fill="#15222c"/><circle cx="520" cy="260" r="4.2" fill="#8fa2b0"/><path d="M280 164V187.75" stroke="#1c5bb8" stroke-width="2"/></svg>
+      <p class="caption">A week of shifts for five people. One is away, so a colleague takes over. It is the kind of change PharmaRoster deals with.</p>
+    </div>
+  </section>
+
+  <section class="block split">
+    <div class="side">
+      <h2>PharmaRoster</h2>
+      <p>Relate by Neo4j Hackathon, 2026</p>
+    </div>
+    <div class="text">
+      <p class="lead">A pharmacist calls in sick for three days. Who can cover, and what else changes?</p>
+      <p>PharmaRoster is an AI assistant that plans shifts for a chain of pharmacies. The chain, the people and the shifts are all invented.</p>
+      <h3>It plans</h3>
+      <p>A solver fills a month of shifts for 63 people across 12 pharmacies, starting from the requests the manager has already made.</p>
+      <h3>It checks</h3>
+      <p>Rules are stored in a graph database together with people, places and absences. After every change the plan is checked again, and each problem is linked to the rule, the shift and the person it concerns.</p>
+      <h3>It explains</h3>
+      <p>You ask in plain language and an AI agent answers by following the links in the graph, for example why a colleague in Milan can’t cover a shift in Verona. The agent decides what to do, but it never invents a shift: the solver does the assigning.</p>
+      <p class="tools">Python, graph database, Cypher, Streamlit</p>
+      <p><a href="https://github.com/LucaZanotto/pharmaroster">See the code on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="foot">
+  <h2>Get in touch</h2>
+  <ul class="links">
+    <li><a href="mailto:luca1.zanotto@gmail.com">luca1.zanotto@gmail.com</a></li>
+    <li><a href="tel:+393427550489">+39 342 7550489</a></li>
+    <li><a href="https://www.linkedin.com/in/luca-zanotto-3a8454234/">LinkedIn</a></li>
+    <li><a href="https://github.com/LucaZanotto">GitHub</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
