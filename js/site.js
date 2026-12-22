@@ -15,7 +15,7 @@ if (local) {
   const links = [...local.querySelectorAll('a')], parts = links.map(a => document.getElementById(a.hash.slice(1))), list = local.querySelector('ul');
   let now = -1;
   const follow = () => {
-    let k = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .42) k = i; });
+    let k = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .42 + (parseFloat(getComputedStyle(p).scrollMarginTop) || 0)) k = i; });
     if (k === now) return; now = k;
     links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const a = links[k]; list.scrollTo({ left: a.offsetLeft - 24, behavior: calm ? 'auto' : 'smooth' });

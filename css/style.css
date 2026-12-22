@@ -128,9 +128,10 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .walk{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:0 clamp(2rem,5vw,5rem); margin-top:clamp(2.5rem,5vw,4.5rem)}
 .walk .panel{position:sticky; top:calc(var(--head) + 5rem); height:min(calc(100vh - var(--head) - 7rem),40rem); margin-left:calc(-1*var(--gutter))}
 .walk .panel p{position:absolute; left:var(--gutter); bottom:1.4rem; right:1.5rem; color:var(--mute); font-size:.97rem; opacity:0; transition:opacity .4s} .walk .panel p.on{opacity:1}
-.steps li{min-height:min(74vh,38rem); display:flex; flex-direction:column; justify-content:center; opacity:.45; transition:opacity .4s}
-.steps li.on{opacity:1}
-.steps h3{font-size:clamp(1.5rem,2.3vw,2.1rem)} .steps p{margin-top:.9rem; font-size:1.125rem}
+.steps li{min-height:min(74vh,38rem); display:flex; flex-direction:column; justify-content:center}
+.js .steps li{opacity:.45; transition:opacity .4s} .js .steps li.on{opacity:1}
+.steps h3{font-size:clamp(1.5rem,2.3vw,2.1rem)} .steps p{margin-top:.9rem; font-size:1.125rem} .steps .meta{margin-top:.35rem; font-size:1.0625rem} .steps .tools{font-size:.97rem}
+.trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.8rem,3.6vw,3.5rem); margin-top:clamp(2.5rem,5vw,4.5rem)} .trio svg{width:100%} .trio > div{scroll-margin-top:15rem} .trio h3{margin-top:1.6rem} .trio p{margin-top:.55rem; color:#cfe6dd; text-wrap:pretty}
 
 /* relevant courses */
 .topic{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:1.5rem clamp(2rem,5vw,5rem); margin-top:clamp(3rem,6vw,5.5rem); padding-top:1.8rem; border-top:1px solid var(--rule); align-items:start}
@@ -253,7 +254,8 @@ text.q{fill:var(--mute)}
   .curves{gap:.9rem} .curves svg{height:4.4rem} .under{flex-direction:column; align-items:flex-start; gap:.9rem}
   .top2,.cols,.cols.flip,.foot{grid-template-columns:minmax(0,1fr)} .row .panel-box{order:-1}
   .walk{display:block} .walk .panel{top:calc(var(--head) + 3.4rem); height:44svh; margin:0 calc(-1*var(--gutter)); z-index:2}
-  .steps li{min-height:62svh; justify-content:flex-start; padding-top:2rem} .walk .panel p{bottom:.8rem; font-size:.9rem}
+  .trio{grid-template-columns:minmax(0,1fr); gap:3rem} .trio svg{max-width:22rem} #around .trio > div{scroll-margin-top:0}
+  .steps li{scroll-margin-top:44svh; min-height:62svh; justify-content:flex-start; padding-top:2rem} .walk .panel p{bottom:.8rem; font-size:.9rem}
   .topic{grid-template-columns:minmax(0,1fr)} .pic{position:static} .pic svg{max-width:19rem; margin:1rem auto 0} .topic dl > div{grid-template-columns:minmax(0,1fr); padding:1.2rem 0}
   .tiles{grid-template-columns:minmax(0,1fr)} .tile,.tile.w{grid-column:auto} .tile .panel{height:72vw} .tile .panel > svg{padding:.8rem}
   .sheet .in{display:flex; flex-direction:column} .sheet .panel{position:relative; height:46dvh; width:100%} .sheet .txt{order:-1; padding-bottom:1.4rem; display:contents} .sheet .ctl{order:-2; padding:.8rem var(--gutter); margin:0; position:sticky; top:0; background:var(--paper); z-index:2} .sheet .words2{padding:1.6rem var(--gutter) 3rem}

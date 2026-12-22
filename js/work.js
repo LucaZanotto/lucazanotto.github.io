@@ -32,3 +32,4 @@ function place(s) {
 try { stage = createStage(canvas, { graph, start: POSE[wide.matches], tick: place }); } catch (e) { console.warn(e); }
 pick('pump'); box.hidden = !stage;
 if (stage) { stage.step(0, true); place(stage); canvas.classList.add('on'); stage.turnable(document.querySelector('.open')); }
+import './projects.js';
