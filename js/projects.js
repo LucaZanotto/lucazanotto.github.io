@@ -27,7 +27,11 @@ const web = fill([
   ...LINK.flatMap(([a, b, on]) => { const A = NODE[a], B = NODE[b], L = Math.hypot(B[1] - A[1], B[2] - A[2]), n = Math.round((L - A[3] - B[3]) / (on ? .0125 : .016)); return Array.from({ length: n }, (_, k) => ({ A, B, L, u: (k + .5) / n, s: on ? .0042 : .0026, c: on ? IOD : MID, go: on ? .05 : 0 })); })
 ]);
 
-/* 4. a globe, with Italy and the United States */
+/* 4. six dealers: what they sold, and what is missing to the target */
+const SOLD = [15, 19, 9, 21, 13, 17], GOAL = [19, 19, 17, 19, 18, 20], GAP = .0288, BASE = .27, bx = (j, k) => -.345 + j * .138 + (k - 1.5) * GAP, by = n => BASE - (n + .5) * GAP;
+const bars = fill(SOLD.flatMap((v, j) => Array.from({ length: Math.max(v, GOAL[j]) * 4 }, (_, q) => { const n = Math.floor(q / 4); return { x: bx(j, q % 4), y: by(n), s: .0098, c: n < v ? WHITE : IOD, a: 1 }; })));
+
+/* 5. a globe, with Italy and the United States */
 const D = Math.PI / 180, spot = (lon, lat) => [Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)], MILAN = spot(9.2, 45.5), STATES = spot(-95, 39);
 const land = Array.from({ length: LAND.length / 2 }, (_, i) => spot(LAND[i * 2] / 2, LAND[i * 2 + 1] / 2));
 const arc = u => { const w = Math.acos(MILAN.reduce((s, v, i) => s + v * STATES[i], 0)), h = 1 + .22 * Math.sin(Math.PI * u); return MILAN.map((v, i) => (v * Math.sin((1 - u) * w) + STATES[i] * Math.sin(u * w)) / Math.sin(w) * h); };
@@ -38,11 +42,12 @@ const flat = d => ({ x: d.x, y: d.y, s: d.s, c: d.c, a: d.a ?? 1 }), hidden = nu
 const LAY = [
   i => table[i] && flat(table[i]), i => ideas[i] && flat(ideas[i]),
   (i, T) => { const d = web[i]; if (!d) return hidden; if (!d.A) return flat(d); const { A, B, L } = d, a = (A[3] + .008) / L, b = 1 - (B[3] + .008) / L, u = a + (b - a) * ((d.u + (calm ? 0 : T * d.go * 1.6)) % 1); return { x: A[1] + (B[1] - A[1]) * u, y: A[2] + (B[2] - A[2]) * u, s: d.s, c: d.c, a: 1 }; },
+  i => bars[i] && flat(bars[i]),
   (i, T) => { const d = globe[i]; if (!d) return hidden; if (d.rim !== undefined) return { x: Math.cos(d.rim) * GR, y: Math.sin(d.rim) * GR, s: .0022, c: MID, a: .8 }; if (d.arc !== undefined) { const p = turn(arc((d.arc + (calm ? 0 : T * .045)) % 1), T); return { x: p[0] * GR, y: -p[1] * GR, s: .0046, c: IOD, a: 1 }; } const [x, y, z] = turn(d.p, T); return { x: x * GR, y: -y * GR, s: .0018 + .0052 * Math.max(0, z), c: z > .1 ? MINT : MID, a: Math.max(0, Math.min(1, z * 5 + .2)) }; }
 ];
 
 /* the crowd */
-const P = Array.from({ length: N }, () => ({ x: (r() - .5) * 1.1, y: (r() - .5) * 1, s: .002, c: MID, a: 0, wait: r(), bend: (r() - .5) * .5 })); let step = 0, from = null, since = 0, mix = [1, 0, 0, 0], clock = 0, fresh = true;
+const P = Array.from({ length: N }, () => ({ x: (r() - .5) * 1.1, y: (r() - .5) * 1, s: .002, c: MID, a: 0, wait: r(), bend: (r() - .5) * .5 })); let step = 0, from = null, since = 0, mix = [1, 0, 0, 0, 0], clock = 0, fresh = true;
 const ease = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
 const S = scene(el, (c, W, H, T, dt) => {
   clock = T; const B = box(W, H), at = (x, y) => [B.x + x * B.s, B.y + y * B.s], f = Math.max(12.5, Math.min(17, B.s / 33)), age = fresh || calm ? 9 : T - since;
@@ -57,8 +62,9 @@ const S = scene(el, (c, W, H, T, dt) => {
     p.x = o.x + dx * u - dy * k; p.y = o.y + dy * u + dx * k; p.s = o.s + (t.s - o.s) * u; p.a = o.a + (t.a - o.a) * u; p.c = u >= 1 ? t.c : o.c.map((v, j) => v + (t.c[j] - v) * u);
     if (p.a < .03) continue; c.globalAlpha = p.a; c.fillStyle = `rgb(${p.c[0] | 0},${p.c[1] | 0},${p.c[2] | 0})`; c.beginPath(); c.arc(B.x + p.x * B.s, B.y + p.y * B.s, Math.max(.7, p.s * B.s), 0, 6.3); c.fill();
   }
+  if (mix[3] > .01) { c.globalAlpha = mix[3]; SOLD.forEach((_, j) => { const y = BASE - GOAL[j] * GAP; rule([bx(j, -.7), y], [bx(j, 3.7), y], css(IOD)); say('ABCDEF'[j], bx(j, 1.5), BASE + .055); }); rule([bx(0, -.7), BASE + .003], [bx(5, 3.7), BASE + .003], css(MID)); say('target', bx(0, -.7), BASE - GOAL[0] * GAP - .022, { al: 'left', c: css(IOD), w: 600 }); say('dealers', bx(5, 3.7), BASE + .11, { al: 'right', c: css(MINT) }); }
   if (mix[2] > .01) { c.globalAlpha = mix[2]; for (const [t, x, y, q, on] of Object.values(NODE)) say(t, x, y + q + .042, { halo: 1, w: on ? 600 : 500, c: on ? css(WHITE) : css(MINT) }); }
-  if (mix[3] > .01) { c.globalAlpha = mix[3]; for (const [t, p, al, d] of [['Milan', MILAN, 'left', .03], ['United States', STATES, 'right', -.03]]) { const [x, y] = turn(p, T); c.fillStyle = css(WHITE); c.beginPath(); c.arc(...at(x * GR, -y * GR), B.s * .012, 0, 7); c.fill(); say(t, x * GR + (al === 'left' ? d : 0), -y * GR + (al === 'left' ? .013 : .058), { halo: 1, al: al === 'left' ? 'left' : 'center', w: 600 }); } }
+  if (mix[4] > .01) { c.globalAlpha = mix[4]; for (const [t, p, al, d] of [['Milan', MILAN, 'left', .03], ['United States', STATES, 'right', -.03]]) { const [x, y] = turn(p, T); c.fillStyle = css(WHITE); c.beginPath(); c.arc(...at(x * GR, -y * GR), B.s * .012, 0, 7); c.fill(); say(t, x * GR + (al === 'left' ? d : 0), -y * GR + (al === 'left' ? .013 : .058), { halo: 1, al: al === 'left' ? 'left' : 'center', w: 600 }); } }
   c.globalAlpha = 1; fresh = false;
 });
 const go = (i, now) => { if (!now && i === step) return; from = P.map(p => ({ ...p })); since = clock; step = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); notes.forEach((s, j) => s.classList.toggle('on', j === i)); if (calm) S.paint(1000); };
