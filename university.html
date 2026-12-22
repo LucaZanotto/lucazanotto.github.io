@@ -72,14 +72,16 @@
   <div class="cols flip">
     <div class="body">
       <h2>Bachelor’s thesis</h2><p class="meta">2023. Supervisor: Prof. Paola Saccomandi</p>
-      <p class="lead">How does the ankle move in a plié, a grand plié and a tendu, and what changes with training?</p>
-      <p>I analysed recordings from wearable inertial sensors on dancers ranging from amateurs to the La Scala Academy, looking for a reference that could help technique and prevent injuries. The work became a paper in the proceedings of IEEE MetroLivEnv 2023.</p>
+      <p class="lead">How does the foot move in a plié, a grand plié and a tendu, and what changes with training?</p>
+      <p>Three dancers wore an Xsens MVN Link suit with 17 inertial sensors: a professional, a final-year student of the La Scala Academy and an amateur. We compared their right and left foot, with the aim of improving technique and preventing injuries.</p>
+      <p>The software of the suit is not made for ballet, so we could not rely on its joint angles. We went back to the orientation data and calculated the angles of the foot in MATLAB.</p>
+      <p>The part on the grand plié became a paper in the proceedings of IEEE MetroLivEnv 2023.</p>
       <p><a class="more-link" href="https://ieeexplore.ieee.org/document/10164042">Read the paper on IEEE Xplore</a></p>
-      <p class="tools">MATLAB, inertial sensors</p>
+      <p class="tools">Xsens MVN Link, MVN Analyze, MATLAB</p>
     </div>
     <figure class="fig-first">
       <div class="panel" style="height:clamp(21rem,38vw,33rem)"><canvas id="plie" role="img" aria-label="A dancer seen from the side bends the knees twice, then goes into a deep bend while the heel rises. The angle between foot and floor is drawn as a curve"></canvas></div>
-      <figcaption class="cap">In a grand plié the heel leaves the floor. The drawing and the curve are an illustration of what the sensors measure.</figcaption>
+      <figcaption class="cap">In a grand plié the heel leaves the floor. The curve is the angle between foot and floor, calculated from the sensor data. This is an illustration, not a recording.</figcaption>
     </figure>
   </div>
 </section>
@@ -162,6 +164,6 @@
   </ul>
 </footer>
 <script type="module" src="js/site.js?v=6dd02b3"></script>
-<script type="module" src="js/university.js?v=bee83e9"></script>
+<script type="module" src="js/university.js?v=34a05d8"></script>
 </body>
 </html>

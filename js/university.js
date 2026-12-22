@@ -131,6 +131,6 @@ export function scene(canvas, draw) {
     const x0 = W * .60, x1 = W * .95, y0 = H * .72, y1 = H * .26, X = u => x0 + (x1 - x0) * u, Y = v => y0 - v / 44 * (y0 - y1); line([[x0, y0 + dot], [x1, y0 + dot]], PALE, 2);
     const curve = to => { const n = Math.max(2, Math.ceil(to * 120)); return Array.from({ length: n }, (_, i) => { const u = i / (n - 1) * to, b = bend(u); return [X(u), Y(lift(b) + 3.2 * (u < .5 ? b / .36 : 0))]; }); };
     line(curve(1), PALE, 2); const now = curve(Math.max(.01, t)); line(now, TEAL, 3.4); disc(now.at(-1), dot * 1.5, INK);
-    c.fillStyle = INK; c.font = `400 ${f}px "LZ Sans",sans-serif`; c.textAlign = 'left'; c.fillText(W > 560 ? 'Heel height, as an angle' : 'Heel angle', x0, y1 - f * 1.1); c.textAlign = 'center'; if (W > 560) { c.fillText('two demi-pliés', X(.24), y0 + dot + f * 1.7); c.fillText('grand plié', X(.74), y0 + dot + f * 1.7); }
+    c.fillStyle = INK; c.font = `400 ${f}px "LZ Sans",sans-serif`; c.textAlign = 'left'; c.fillText(W > 560 ? 'Angle between foot and floor' : 'Foot angle', x0, y1 - f * 1.1); c.textAlign = 'center'; if (W > 560) { c.fillText('two demi-pliés', X(.24), y0 + dot + f * 1.7); c.fillText('grand plié', X(.74), y0 + dot + f * 1.7); }
   });
 }
