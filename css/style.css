@@ -98,6 +98,8 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .under .btn{min-height:2.75rem; min-width:6rem; justify-content:center; padding:.3rem 1.2rem}
 .under p{color:var(--mute); font-size:.97rem; line-height:1.5; max-width:52rem} .under b{color:var(--mint); font-weight:600} .under b + b,.under .l{color:var(--coral)}
 
+@media (min-width:861px){.sea > .cap{max-width:25rem}}
+
 /* ---------- local navigation ---------- */
 .local{position:sticky; top:var(--head); z-index:8; background:var(--paper); border-bottom:1px solid var(--line)}
 .local ul{display:flex; gap:clamp(1.3rem,3vw,2.6rem); padding:0 var(--gutter); overflow-x:auto; scrollbar-width:none}
