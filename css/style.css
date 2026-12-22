@@ -52,7 +52,7 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .film{position:relative}
 .film .rail{position:absolute; inset:0; pointer-events:none}
 .film .pin{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; view-transition-name:stage}
-.pin::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgb(8 46 43/.9) 0,rgb(8 46 43/.8) 30%,rgb(8 46 43/0) 54%)}
+.pin::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgb(8 46 43/.94) 0,rgb(8 46 43/.88) 34%,rgb(8 46 43/0) 57%)}
 .shot{position:relative; scroll-margin-top:calc(-14svh - var(--head) - 4rem); min-height:128vh; min-height:128svh; display:flex; flex-direction:column; justify-content:center; padding:calc(var(--head) + 1.5rem) var(--gutter) 3rem}
 .shot.first{min-height:100vh; min-height:100svh; justify-content:space-between; padding-bottom:0; gap:2rem}
 .shot.last{min-height:116svh; scroll-margin-top:calc(-8svh - var(--head) - 4rem)}
@@ -66,10 +66,9 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .index a::before{content:""; position:absolute; left:0; right:1.5rem; top:-1px; height:3px; background:var(--mint); transform:scaleX(0); transform-origin:left; transition:transform .5s var(--out)}
 .index a:hover::before{transform:none}
 .index strong{display:block; color:#fff; font-size:1.25rem; font-weight:600; font-stretch:110%; margin-bottom:.15rem}
-.stops{margin-top:1.8rem; border-top:1px solid rgb(224 246 237/.22); max-width:32rem}
-.stops a{display:flex; justify-content:space-between; gap:1rem; padding:.78rem 0; border-bottom:1px solid rgb(224 246 237/.22); text-decoration:none; font-weight:600; transition:padding .3s var(--out),color .2s}
-.stops a span{font-weight:400; color:var(--mute)}
-.stops a:hover{padding-left:.8rem; color:var(--mint)}
+.words .tell{max-width:min(33rem,42vw); margin-top:1.5rem; font-size:clamp(1.45rem,2.25vw,2rem); line-height:1.5; letter-spacing:-.014em; font-stretch:106%; color:#b2d5ca; text-wrap:pretty}
+.tell a{color:#fff; font-weight:600; text-decoration:none; padding:.08em 0 .16em; -webkit-box-decoration-break:clone; box-decoration-break:clone; background:linear-gradient(var(--mint),var(--mint)) 0 100%/100% 0 no-repeat,radial-gradient(circle at 50% 50%,var(--mint) 1.5px,transparent 2px) 0 100%/8px 5px repeat-x; transition:background-size .32s var(--out),color .2s}
+.tell a:hover,.tell a:focus-visible{color:var(--deep); background-size:100% 100%,8px 5px}
 .words .cap{font-size:.95rem; color:var(--mute); margin-top:1.3rem}
 .dots{position:fixed; z-index:6; right:calc(var(--gutter)*.45); top:50%; transform:translateY(-50%); display:grid; gap:.15rem; transition:opacity .3s}
 .dots a{display:grid; place-items:center; width:2rem; height:2rem} 
@@ -249,7 +248,7 @@ text.q{fill:var(--mute)}
   .shot:not(.first){scroll-margin-top:calc(-35svh - var(--head) - 3.6rem)} .shot.last{min-height:135svh} .shot > *{position:relative}
   .first .words{margin:auto 0 0} .shot.first{gap:1.6rem; padding-bottom:4.4rem}
   .first::before{content:""; position:absolute; inset:auto 0 0; height:78svh; background:linear-gradient(transparent,rgb(6 38 37/.86) 48%,rgb(6 38 37/.86) 88%,transparent)}
-  .words p{font-size:1.0938rem; margin-top:1rem} .words .btn{margin-top:1.3rem}
+  .words p{font-size:1.0938rem; margin-top:1rem} .words .tell{max-width:none; font-size:1.3125rem; line-height:1.55; margin-top:1rem} .words .btn{margin-top:1.3rem}
   .index{display:none} .pin::after{display:none}
   .open{padding-bottom:1.6rem} .gap{display:block; height:min(25rem,52svh); pointer-events:none} .open.lab,.open.net{min-height:0; gap:1rem} .sea::before{content:""; position:absolute !important; z-index:1; inset:auto 0 0; height:42svh; background:linear-gradient(transparent,rgb(6 38 37/.93) 62%)} .sea > .words,.sea > .cap{z-index:2} .open.sea{padding-bottom:1.4rem; min-height:calc(100svh - 3.9rem)}
   .curves{gap:.9rem} .curves svg{height:4.4rem} .under{flex-direction:column; align-items:flex-start; gap:.9rem}

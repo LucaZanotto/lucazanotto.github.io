@@ -5,9 +5,9 @@ const wide = matchMedia('(min-width:861px)');
 const KEYS = {
   true: [
     { shape: 0, yaw: -44, pitch: 5, dist: 2.62, y: -.015, sx: .44, sy: 0, trail: .42, tint: 0, scan: 1 },
-    { shape: 0, yaw: -90, pitch: 3, dist: 1.62, y: -.27, sx: .42, sy: 0, trail: .8, tint: 1, scan: 0 },
-    { shape: 1, yaw: 24, pitch: 8, dist: 2.75, y: 0, sx: .42, sy: 0, trail: 0, tint: 1, scan: 0 },
-    { shape: 2, yaw: -30, pitch: 21, dist: 2.5, y: -.06, sx: .50, sy: .02, trail: 0, tint: 1, scan: 0 }
+    { shape: 0, yaw: -90, pitch: 3, dist: 1.66, y: -.27, sx: .47, sy: 0, trail: .8, tint: 1, scan: 0 },
+    { shape: 1, yaw: 24, pitch: 8, dist: 2.85, y: 0, sx: .50, sy: 0, trail: 0, tint: 1, scan: 0 },
+    { shape: 2, yaw: -30, pitch: 21, dist: 2.5, y: -.06, sx: .58, sy: .02, trail: 0, tint: 1, scan: 0 }
   ],
   false: [
     { shape: 0, yaw: -44, pitch: 5, dist: 3.6, y: 0, sx: .10, sy: .42, trail: .25, tint: 0, scan: 1 },
