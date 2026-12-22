@@ -67,7 +67,8 @@ const S = scene(el, (c, W, H, T, dt) => {
   if (mix[4] > .01) { c.globalAlpha = mix[4]; for (const [t, p, al, d] of [['Milan', MILAN, 'left', .03], ['United States', STATES, 'right', -.03]]) { const [x, y] = turn(p, T); c.fillStyle = css(WHITE); c.beginPath(); c.arc(...at(x * GR, -y * GR), B.s * .012, 0, 7); c.fill(); say(t, x * GR + (al === 'left' ? d : 0), -y * GR + (al === 'left' ? .013 : .058), { halo: 1, al: al === 'left' ? 'left' : 'center', w: 600 }); } }
   c.globalAlpha = 1; fresh = false;
 });
-const go = (i, now) => { if (!now && i === step) return; from = P.map(p => ({ ...p })); since = clock; step = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); notes.forEach((s, j) => s.classList.toggle('on', j === i)); if (calm) S.paint(1000); };
-go(0, true); el.go = go; el.settle = () => { fresh = true; };
+const SCENES = ['rules', 'value', 'connect', 'field', 'platform'], show = steps.map(s => SCENES.indexOf(s.id)); let at = -1;
+const go = i => { if (i === at) return; at = i; from = P.map(p => ({ ...p })); since = clock; step = show[i]; steps.forEach((s, j) => s.classList.toggle('on', j === i)); notes.forEach((s, j) => s.classList.toggle('on', j === i)); if (calm) S.paint(1000); };
+go(0); fresh = true;
 const watch = () => { const y = innerHeight * (wide.matches ? .55 : .78); let k = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < y) k = i; }); go(k); };
 addEventListener('scroll', watch, { passive: true }); watch();
