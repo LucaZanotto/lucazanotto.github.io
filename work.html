@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work, Luca Zanotto</title>
 <meta name="description" content="Projects at Accenture in Milan on AI use cases, knowledge graphs and project coordination, described without client details.">
-<meta name="theme-color" content="#edf1f4">
+<meta name="theme-color" content="#062625">
 <link rel="canonical" href="https://lucazanotto.github.io/work.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work, Luca Zanotto">
@@ -13,14 +13,14 @@
 <meta property="og:url" content="https://lucazanotto.github.io/work.html">
 <meta property="og:image" content="https://lucazanotto.github.io/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=31740f8">
+<link rel="preload" href="fonts/lz-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=62c3172">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <a class="top-name" href="./">Luca Zanotto</a>
+<header class="bar">
+  <a class="name" href="./">Luca Zanotto</a>
   <nav aria-label="Pages">
     <a href="./">Home</a>
     <a href="university.html">University</a>
@@ -28,57 +28,52 @@
     <a href="personal.html">Personal</a>
   </nav>
 </header>
-
 <main id="main">
-<section class="work-hero" aria-labelledby="intro">
-    <div class="work-text">
-      <h1 id="intro">At work I help teams connect their data and put it to use.</h1>
-      <p>I joined Accenture in Milan in February 2026 as an intern and became an analyst in July. I’m in Data &amp; AI, on a team that works on data architecture.</p>
-    </div>
-    <div class="graph-box">
-      <div class="graph" id="graph" role="group" aria-label="A small knowledge graph. Choose an item to read its connections."></div>
-      <p class="reading" id="reading" aria-live="polite"></p>
-      <p class="caption">A knowledge graph stores facts as links between things, so data from different places can be read together. This one is invented: pick a dot to read its links.</p>
-    </div>
-  </section>
-
-  <section class="block split">
-    <div class="side">
-      <h2>What I work on</h2>
-      <p>Clients, names and figures stay private, so these are descriptions at a high level.</p>
-    </div>
-    <div class="text list">
-      <article>
-        <h3>Finding where AI is worth it</h3>
-        <p>For a large company active in several countries, I took part in mapping how office teams carry out their daily work, starting from workshops with them. From there we drew up a list of ideas for AI and automation, and I helped compare them by value and complexity, so that the client could decide where to begin.</p>
-      </article>
-      <article>
-        <h3>Connecting scattered data</h3>
-        <p>The same thing often has different names in different systems. I work on ontologies and knowledge graphs that give data a shared meaning, compare the platforms that support them, and help prepare demos and proposals. I also built an internal one, to organise what our own team knows.</p>
-        <p class="tools">RDF, OWL, SPARQL, Stardog</p>
-      </article>
-      <article>
-        <h3>Keeping projects on track</h3>
-        <p>On a data platform project with stakeholders in the United States, I helped with coordination: meeting notes, status updates and communication in English. On another international programme I keep trackers up to date across several teams and look for information that doesn’t match.</p>
-      </article>
-      <article>
-        <h3>Scouting new technology</h3>
-        <p>I help look for young companies with promising data and AI products: preparing the questions we ask them, and summarising what each one does, how mature it is and where it could be useful.</p>
-      </article>
-    </div>
-  </section>
+<section class="open net turn scene" aria-labelledby="intro">
+  <div class="pin"><canvas id="stage" class="stage" aria-hidden="true"></canvas><div class="pickers" id="graph" role="group" aria-label="A small knowledge graph. Choose an item to read its links."></div></div>
+  <div class="words rise">
+    <h1 id="intro">At work I help teams connect their data and put it to use.</h1>
+    <p>I joined Accenture in Milan in February 2026 as an intern and became an analyst in July. I’m in Data &amp; AI, on a team that works on data architecture.</p>
+  </div>
+  <div class="gap"></div>
+  <div class="reading"><p id="reading" aria-live="polite"></p><p class="cap">A knowledge graph stores facts as links between things, so data from different places can be read together. This one is invented: pick a name to read its links.</p></div>
+</section>
+<nav class="local" aria-label="On this page"><ul><li><a href="#value">Finding where AI is worth it</a></li><li><a href="#connect">Connecting scattered data</a></li><li><a href="#track">Keeping projects on track</a></li><li><a href="#scout">Scouting new technology</a></li></ul></nav>
+<section class="ch" id="projects">
+  <div class="top2" style="margin-bottom:clamp(3rem,6vw,5.5rem)"><h2>What I work on</h2><p class="lead">Clients, names and figures stay private, so these are descriptions at a high level. The drawings are invented examples.</p></div>
+  <article class="row cols" id="value">
+    <figure class="panel-box"><div class="panel tint draw settle"><svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An example chart: ideas placed by value and complexity, with the simple and valuable ones highlighted"><path d="M70 50V400H590" class="s"/><path d="M76 56H309V218H76Z" style="fill:var(--mark);opacity:.13" class="late"/><circle cx="397.0" cy="231.3" r="10" class="f4 pop" style="--k:0"/><circle cx="476.1" cy="221.3" r="10" class="f4 pop" style="--k:1"/><circle cx="337.5" cy="304.4" r="10" class="f4 pop" style="--k:2"/><circle cx="107.9" cy="263.8" r="10" class="f4 pop" style="--k:3"/><circle cx="374.3" cy="354.7" r="10" class="f4 pop" style="--k:4"/><circle cx="469.6" cy="305.6" r="10" class="f4 pop" style="--k:5"/><circle cx="212.9" cy="362.8" r="10" class="f4 pop" style="--k:6"/><circle cx="562.9" cy="153.2" r="10" class="f4 pop" style="--k:7"/><circle cx="542.0" cy="264.6" r="10" class="f4 pop" style="--k:8"/><circle cx="549.7" cy="106.4" r="10" class="f4 pop" style="--k:9"/><circle cx="451.8" cy="145.9" r="10" class="f4 pop" style="--k:10"/><circle cx="372.2" cy="155.8" r="10" class="f4 pop" style="--k:11"/><circle cx="293.8" cy="265.6" r="10" class="f4 pop" style="--k:12"/><circle cx="118.7" cy="347.4" r="10" class="f4 pop" style="--k:13"/><circle cx="435.0" cy="76.7" r="10" class="f4 pop" style="--k:14"/><circle cx="132.4" cy="92.0" r="16" class="f2 pop" style="--k:16"/><circle cx="210.4" cy="120.0" r="16" class="f2 pop" style="--k:19"/><circle cx="158.4" cy="169.0" r="16" class="f2 pop" style="--k:22"/><circle cx="267.6" cy="81.5" r="16" class="f2 pop" style="--k:25"/><circle cx="246.8" cy="179.5" r="16" class="f2 pop" style="--k:28"/><text x="323" y="74" class="late">start here</text><text x="590" y="428" text-anchor="end" class="q">more complex</text><text transform="translate(54 50) rotate(-90)" text-anchor="end" class="q">more valuable</text></svg></div><figcaption class="cap">Ideas placed by value and complexity.</figcaption></figure>
+    <div class="body"><h3>Finding where AI is worth it</h3><p>For a large company active in several countries, I took part in mapping how office teams carry out their daily work, starting from workshops with them.</p><p>From there we drew up a list of ideas for AI and automation, and I helped compare them by value and complexity, so that the client could decide where to begin.</p></div>
+    
+  </article>
+  <article class="row cols flip" id="connect">
+    
+    <div class="body"><h3>Connecting scattered data</h3><p>The same thing often has different names in different systems. I work on ontologies and knowledge graphs that give data a shared meaning, compare the platforms that support them, and help prepare demos and proposals.</p><p>I also built an internal one, to organise what our own team knows.</p><p class="tools">RDF, OWL, SPARQL, Stardog</p></div>
+    <figure class="panel-box"><div class="panel tint draw settle"><svg viewBox="0 0 660 462" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three tables call the same thing client_no, cust_id and Customer. In the graph they become one node, linked to machine, invoice and region"><rect x="24" y="24" width="190" height="122" class="s"/><rect x="24" y="24" width="190" height="32" class="f"/><text x="36" y="45" class="fb" style="font-weight:600;fill:var(--bg)">Sales</text><rect x="25" y="56" width="188" height="30" style="fill:var(--mark);opacity:.18"/><text x="36" y="76">client_no</text><path d="M24 86H214" class="s s4" style="stroke-width:1"/><text x="36" y="106">name</text><path d="M24 116H214" class="s s4" style="stroke-width:1"/><text x="36" y="136">region</text><path d="M214 71C314 71 302 222 406 222" class="s s2" pathLength="1" style="stroke-width:2.6;--k:0"/><rect x="24" y="170" width="190" height="122" class="s"/><rect x="24" y="170" width="190" height="32" class="f"/><text x="36" y="191" class="fb" style="font-weight:600;fill:var(--bg)">Service</text><rect x="25" y="202" width="188" height="30" style="fill:var(--mark);opacity:.18"/><text x="36" y="222">cust_id</text><path d="M24 232H214" class="s s4" style="stroke-width:1"/><text x="36" y="252">machine</text><path d="M24 262H214" class="s s4" style="stroke-width:1"/><text x="36" y="282">visit_date</text><path d="M214 217C314 217 302 222 406 222" class="s s2" pathLength="1" style="stroke-width:2.6;--k:4"/><rect x="24" y="316" width="190" height="122" class="s"/><rect x="24" y="316" width="190" height="32" class="f"/><text x="36" y="337" class="fb" style="font-weight:600;fill:var(--bg)">Finance</text><rect x="25" y="348" width="188" height="30" style="fill:var(--mark);opacity:.18"/><text x="36" y="368">Customer</text><path d="M24 378H214" class="s s4" style="stroke-width:1"/><text x="36" y="398">invoice</text><path d="M24 408H214" class="s s4" style="stroke-width:1"/><text x="36" y="428">amount</text><path d="M214 363C314 363 302 222 406 222" class="s s2" pathLength="1" style="stroke-width:2.6;--k:8"/><path d="M452 222L560 84" class="s" pathLength="1" style="--k:16;stroke-width:1.6"/><circle cx="560.0" cy="84.0" r="14" class="f4 pop" style="--k:30"/><text x="560" y="58" text-anchor="middle" class="late" style="--d:1.8s">Machine</text><path d="M452 222L596 222" class="s" pathLength="1" style="--k:19;stroke-width:1.6"/><circle cx="596.0" cy="222.0" r="14" class="f4 pop" style="--k:34"/><text x="596" y="258" text-anchor="middle" class="late" style="--d:1.8s">Invoice</text><path d="M452 222L560 360" class="s" pathLength="1" style="--k:22;stroke-width:1.6"/><circle cx="560.0" cy="360.0" r="14" class="f4 pop" style="--k:38"/><text x="560" y="396" text-anchor="middle" class="late" style="--d:1.8s">Region</text><circle cx="452.0" cy="222.0" r="56" class="f2 pop" style="--k:22"/><text x="452" y="227" text-anchor="middle" class="late" style="fill:var(--bg);font-weight:600;--d:1.4s">Customer</text></svg></div><figcaption class="cap">Three tables, three names, one customer.</figcaption></figure>
+  </article>
+  <article class="row cols" id="track">
+    <figure class="panel-box"><div class="panel tint draw settle"><svg viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An example of two trackers of the same programme. In one row the end dates do not match"><path d="M118 40V400" class="s s4" style="stroke-width:1"/><path d="M198 40V400" class="s s4" style="stroke-width:1"/><path d="M278 40V400" class="s s4" style="stroke-width:1"/><path d="M358 40V400" class="s s4" style="stroke-width:1"/><path d="M438 40V400" class="s s4" style="stroke-width:1"/><path d="M518 40V400" class="s s4" style="stroke-width:1"/><path d="M598 40V400" class="s s4" style="stroke-width:1"/><text x="102" y="83" text-anchor="end">Data</text><path d="M118 68H320" class="s s2" pathLength="1" style="stroke-width:13;stroke-linecap:butt;--k:0"/><path d="M118 88H320" class="s" pathLength="1" style="stroke-width:13;stroke-linecap:butt;stroke:var(--face);--k:2"/><text x="102" y="157" text-anchor="end">Interfaces</text><path d="M166 142H406" class="s s2" pathLength="1" style="stroke-width:13;stroke-linecap:butt;--k:3"/><path d="M166 162H406" class="s" pathLength="1" style="stroke-width:13;stroke-linecap:butt;stroke:var(--face);--k:5"/><text x="102" y="231" text-anchor="end">Testing</text><path d="M281 216H492" class="s s2" pathLength="1" style="stroke-width:13;stroke-linecap:butt;--k:6"/><path d="M281 236H416" class="s" pathLength="1" style="stroke-width:13;stroke-linecap:butt;stroke:var(--face);--k:8"/><g class="late" style="--d:1.9s"><path d="M492 202V248M416 250V256H492V248" class="s s3" style="stroke-width:2.6"/><text x="504" y="231" style="fill:var(--odd);font-weight:600">which date?</text></g><text x="102" y="305" text-anchor="end">Training</text><path d="M339 290H550" class="s s2" pathLength="1" style="stroke-width:13;stroke-linecap:butt;--k:9"/><path d="M339 310H550" class="s" pathLength="1" style="stroke-width:13;stroke-linecap:butt;stroke:var(--face);--k:11"/><text x="102" y="379" text-anchor="end">Launch</text><path d="M502 364H598" class="s s2" pathLength="1" style="stroke-width:13;stroke-linecap:butt;--k:12"/><path d="M502 384H598" class="s" pathLength="1" style="stroke-width:13;stroke-linecap:butt;stroke:var(--face);--k:14"/><text x="118" y="26" class="q">Two trackers of the same programme</text></svg></div><figcaption class="cap">Two trackers, one date that does not match.</figcaption></figure>
+    <div class="body"><h3>Keeping projects on track</h3><p>On a data platform project with stakeholders in the United States, I helped with coordination: meeting notes, status updates and communication in English.</p><p>On another international programme I keep trackers up to date across several teams and look for information that doesn’t match.</p></div>
+    
+  </article>
+  <article class="row cols flip" id="scout">
+    
+    <div class="body"><h3>Scouting new technology</h3><p>I help look for young companies with promising data and AI products: preparing the questions we ask them, and summarising what each one does, how mature it is and where it could be useful.</p></div>
+    <figure class="panel-box"><div class="panel tint draw settle"><svg viewBox="0 0 640 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Many companies are found, fewer are questioned, a few are summarised on one page"><path d="M171 163C253 163 253 158 336 158" class="s s4" pathLength="1" style="stroke-width:1.6;--k:8"/><path d="M182 216C243 216 243 208 304 208" class="s s4" pathLength="1" style="stroke-width:1.6;--k:9"/><path d="M126 89C219 89 219 79 312 79" class="s s4" pathLength="1" style="stroke-width:1.6;--k:10"/><path d="M163 268C211 268 211 278 259 278" class="s s4" pathLength="1" style="stroke-width:1.6;--k:11"/><path d="M138 353C218 353 218 344 298 344" class="s s4" pathLength="1" style="stroke-width:1.6;--k:12"/><path d="M184 175C261 175 261 189 338 189" class="s s4" pathLength="1" style="stroke-width:1.6;--k:13"/><path d="M162 309C263 309 263 306 364 306" class="s s4" pathLength="1" style="stroke-width:1.6;--k:14"/><path d="M184 175C221 175 221 171 258 171" class="s s4" pathLength="1" style="stroke-width:1.6;--k:15"/><path d="M107 103C222 103 222 105 337 105" class="s s4" pathLength="1" style="stroke-width:1.6;--k:16"/><path d="M337 105C430 105 430 120 524 120" class="s s4" pathLength="1" style="stroke-width:1.6;--k:16"/><path d="M338 189C442 189 442 212 546 212" class="s s4" pathLength="1" style="stroke-width:1.6;--k:17"/><path d="M364 306C440 306 440 302 516 302" class="s s4" pathLength="1" style="stroke-width:1.6;--k:18"/><circle cx="161.6" cy="308.6" r="6.5" class="f4 pop" style="--k:0"/><circle cx="107.4" cy="140.5" r="6.5" class="f4 pop" style="--k:1"/><circle cx="104.8" cy="289.9" r="6.5" class="f4 pop" style="--k:2"/><circle cx="87.7" cy="293.0" r="6.5" class="f4 pop" style="--k:3"/><circle cx="70.0" cy="302.6" r="6.5" class="f4 pop" style="--k:4"/><circle cx="150.4" cy="186.2" r="6.5" class="f4 pop" style="--k:5"/><circle cx="116.7" cy="266.6" r="6.5" class="f4 pop" style="--k:6"/><circle cx="56.0" cy="228.1" r="6.5" class="f4 pop" style="--k:7"/><circle cx="163.7" cy="141.7" r="6.5" class="f4 pop" style="--k:8"/><circle cx="163.4" cy="267.7" r="6.5" class="f4 pop" style="--k:9"/><circle cx="170.6" cy="162.7" r="6.5" class="f4 pop" style="--k:10"/><circle cx="133.7" cy="149.4" r="6.5" class="f4 pop" style="--k:11"/><circle cx="189.4" cy="238.6" r="6.5" class="f4 pop" style="--k:12"/><circle cx="57.4" cy="258.6" r="6.5" class="f4 pop" style="--k:13"/><circle cx="85.4" cy="341.8" r="6.5" class="f4 pop" style="--k:14"/><circle cx="182.1" cy="216.4" r="6.5" class="f4 pop" style="--k:15"/><circle cx="135.4" cy="271.4" r="6.5" class="f4 pop" style="--k:16"/><circle cx="27.0" cy="170.4" r="6.5" class="f4 pop" style="--k:17"/><circle cx="125.7" cy="88.9" r="6.5" class="f4 pop" style="--k:18"/><circle cx="77.0" cy="120.9" r="6.5" class="f4 pop" style="--k:19"/><circle cx="107.1" cy="103.4" r="6.5" class="f4 pop" style="--k:20"/><circle cx="58.9" cy="321.7" r="6.5" class="f4 pop" style="--k:21"/><circle cx="88.4" cy="178.7" r="6.5" class="f4 pop" style="--k:22"/><circle cx="31.5" cy="188.9" r="6.5" class="f4 pop" style="--k:23"/><circle cx="140.0" cy="328.9" r="6.5" class="f4 pop" style="--k:24"/><circle cx="100.7" cy="311.4" r="6.5" class="f4 pop" style="--k:25"/><circle cx="162.1" cy="217.0" r="6.5" class="f4 pop" style="--k:26"/><circle cx="94.0" cy="87.8" r="6.5" class="f4 pop" style="--k:27"/><circle cx="43.7" cy="238.8" r="6.5" class="f4 pop" style="--k:28"/><circle cx="85.5" cy="138.9" r="6.5" class="f4 pop" style="--k:29"/><circle cx="66.8" cy="185.2" r="6.5" class="f4 pop" style="--k:30"/><circle cx="69.2" cy="204.4" r="6.5" class="f4 pop" style="--k:31"/><circle cx="138.0" cy="353.2" r="6.5" class="f4 pop" style="--k:32"/><circle cx="184.5" cy="174.8" r="6.5" class="f4 pop" style="--k:33"/><text x="110" y="412" text-anchor="middle">Found</text><circle cx="336.1" cy="158.0" r="12" class="f pop" style="--k:14"/><circle cx="304.1" cy="208.4" r="12" class="f pop" style="--k:15"/><circle cx="312.1" cy="79.1" r="12" class="f pop" style="--k:16"/><circle cx="259.5" cy="277.6" r="12" class="f pop" style="--k:17"/><circle cx="298.5" cy="343.5" r="12" class="f pop" style="--k:18"/><circle cx="337.7" cy="188.6" r="12" class="f pop" style="--k:19"/><circle cx="364.0" cy="306.1" r="12" class="f pop" style="--k:20"/><circle cx="257.6" cy="170.6" r="12" class="f pop" style="--k:21"/><circle cx="336.6" cy="105.3" r="12" class="f pop" style="--k:22"/><text x="320" y="412" text-anchor="middle">Questioned</text><circle cx="524.0" cy="120.0" r="27" class="f2 pop" style="--k:28"/><circle cx="546.0" cy="212.0" r="27" class="f2 pop" style="--k:29"/><circle cx="516.0" cy="302.0" r="27" class="f2 pop" style="--k:30"/><path d="M513 113H535M513 120H535M513 127H528" class="s late" style="stroke:var(--bg);stroke-width:2.4;--d:1.9s"/><path d="M535 205H557M535 212H557M535 219H550" class="s late" style="stroke:var(--bg);stroke-width:2.4;--d:1.9s"/><path d="M505 295H527M505 302H527M505 309H520" class="s late" style="stroke:var(--bg);stroke-width:2.4;--d:1.9s"/><text x="530" y="412" text-anchor="middle">Summarised</text></svg></div><figcaption class="cap">From many companies to a few one-page summaries.</figcaption></figure>
+  </article>
+</section>
 </main>
-
+<a class="next" href="personal.html"><span>Next<strong>Personal</strong></span><svg viewBox="0 0 80 50" aria-hidden="true"><path d="M2 25H76M54 4L76 25L54 46" fill="none" stroke="currentColor" stroke-width="5"/></svg></a>
 <footer id="contact" class="foot">
   <h2>Get in touch</h2>
-  <ul class="links">
-    <li><a href="mailto:luca1.zanotto@gmail.com">luca1.zanotto@gmail.com</a></li>
-    <li><a href="tel:+393427550489">+39 342 7550489</a></li>
-    <li><a href="https://www.linkedin.com/in/luca-zanotto-3a8454234/">LinkedIn</a></li>
-    <li><a href="https://github.com/LucaZanotto">GitHub</a></li>
+  <ul>
+    <li><a href="mailto:luca1.zanotto@gmail.com">luca1.zanotto@gmail.com <span>Email</span></a></li>
+    <li><a href="tel:+393427550489">+39 342 7550489 <span>Phone</span></a></li>
+    <li><a href="https://www.linkedin.com/in/luca-zanotto-3a8454234/">LinkedIn <span>Profile and experience</span></a></li>
+    <li><a href="https://github.com/LucaZanotto">GitHub <span>Code</span></a></li>
   </ul>
 </footer>
-
-<script src="js/graph.js?v=afa58a9" defer></script>
+<script type="module" src="js/site.js?v=6dd02b3"></script>
+<script type="module" src="js/work.js?v=225fa2c"></script>
 </body>
 </html>

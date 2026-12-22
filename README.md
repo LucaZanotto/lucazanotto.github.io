@@ -1,11 +1,9 @@
 # lucazanotto.github.io
 
-Personal site of Luca Zanotto, biomedical engineer. Plain HTML, CSS and JavaScript, no build step.
+Personal site of Luca Zanotto, biomedical engineer. Four static pages, no framework and no dependencies.
 
-- `index.html`, `university.html`, `work.html`, `personal.html`: the pages
-- `css/style.css`: colours, type and layout
-- `js/walker.js`: the walking figure and the joint angle curves. The angles are typical adult values typed in by hand, not measurements from any study.
-- `js/graph.js`: the small knowledge graph on the work page, with invented facts
-- `fonts/`: Atkinson Hyperlegible Next, under the SIL Open Font License (`fonts/LICENSE.txt`)
+- `js/stage.js` draws the dotted scenes with WebGL: a walking person, a knowledge graph and a surface of heartbeats. It uses `body.js` (the body as slices of dots), `gait.js` (one stride from typical adult joint angles, not measurements) and `beats.js` (heartbeats from the public MIT-BIH collection).
+- `js/site.js` is shared by every page. `home.js`, `university.js`, `work.js` and `personal.js` belong to one page each.
+- `css/style.css` holds the whole design. Motion is switched off for people who ask their system for less of it.
 
-To preview it on your computer, run `python -m http.server` in this folder and open http://localhost:8000.
+The typeface is a subset of Mona Sans, renamed as its licence asks (`fonts/LICENSE-mona-sans.txt`).
