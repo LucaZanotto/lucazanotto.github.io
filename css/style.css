@@ -55,6 +55,7 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .pin::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgb(8 46 43/.94) 0,rgb(8 46 43/.88) 34%,rgb(8 46 43/0) 57%)}
 .shot{position:relative; scroll-margin-top:calc(-14svh - var(--head) - 4rem); min-height:128vh; min-height:128svh; display:flex; flex-direction:column; justify-content:center; padding:calc(var(--head) + 1.5rem) var(--gutter) 3rem}
 .shot.first{min-height:100vh; min-height:100svh; justify-content:space-between; padding-bottom:0; gap:2rem}
+.shot.last{z-index:0} .shot.last::after{content:""; position:absolute; z-index:-1; inset:auto 0 0; height:34svh; background:linear-gradient(transparent,var(--deep)); pointer-events:none}
 .shot.last{min-height:116svh; scroll-margin-top:calc(-8svh - var(--head) - 4rem)}
 .words{width:min(38rem,48vw)}
 .first .words{margin:auto 0; width:min(47rem,58vw)}
@@ -189,8 +190,6 @@ html:has(dialog[open]){overflow:hidden}
 .roster{width:100%}
 
 /* closing */
-.say{padding:clamp(5rem,11vw,10rem) var(--gutter); background:var(--drape)}
-.say .big{font-size:clamp(1.7rem,3.7vw,3.4rem); line-height:1.12; font-weight:500; max-width:24em}
 .next{display:flex; justify-content:space-between; align-items:center; gap:2rem; padding:clamp(2.5rem,5vw,4.5rem) var(--gutter); background:var(--drape); text-decoration:none; position:relative; overflow:hidden; isolation:isolate}
 .next::before{content:""; position:absolute; inset:0; z-index:-1; background:var(--theatre); transform:scaleY(0); transform-origin:bottom; transition:transform .55s var(--out)}
 .next:hover::before{transform:none} .next{transition:color .35s} .next:hover{color:#fff}
