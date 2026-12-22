@@ -174,10 +174,13 @@ html:has(dialog[open]){overflow:hidden}
 .row h3{font-size:clamp(1.6rem,2.7vw,2.5rem); font-stretch:114%; letter-spacing:-.026em; line-height:1.08}
 .row .body p{font-size:1.0938rem}
 .pickers{position:absolute; inset:0; z-index:1; pointer-events:none}
-.pickers button{position:absolute; left:0; top:0; display:flex; align-items:center; font:inherit; color:#fff; background:none; border:0; cursor:pointer; min-height:2.75rem; padding:0 .5rem; white-space:nowrap; text-shadow:0 0 12px var(--deep),0 0 4px var(--deep); transition:color .2s; will-change:transform}
-.pickers button[aria-pressed=true]{font-weight:600; font-size:1.125rem} .pickers button.far{color:#8fbcb0}
+.pickers > *{position:absolute; left:0; top:0; padding:.3rem .55rem; color:#fff; white-space:nowrap; text-shadow:0 0 12px var(--deep),0 0 5px var(--deep),0 0 3px var(--deep); will-change:transform}
+.pickers span{font-weight:600; font-size:1.125rem}
+.pickers a{pointer-events:auto; text-decoration:underline dotted; text-decoration-color:rgb(224 246 237/.55); text-decoration-thickness:2px; text-underline-offset:.28em; transition:background .2s,color .2s,text-shadow .2s}
+.pickers a:hover,.pickers a:focus-visible{background:var(--mint); color:var(--deep); text-shadow:none; text-decoration-color:transparent; z-index:1}
+@media (min-width:861px){.open.net .words{margin:auto 0; width:min(40rem,42vw)}}
+@media (max-width:860px){.pickers a{padding:.5rem .55rem}}
 .gap{display:none}
-.reading{max-width:36rem} .reading p + p{margin-top:.35rem} .reading #reading{font-size:1.1875rem; line-height:1.45; min-height:5.2em}
 
 /* heartbeats */
 .monitor{display:grid; grid-template-rows:auto 1fr; height:clamp(23rem,40vw,33rem)}
