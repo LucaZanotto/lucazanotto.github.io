@@ -34,7 +34,9 @@ h3{font-stretch:108%; font-weight:600; font-size:1.375rem; line-height:1.22; let
 .scrolled .bar::before,html:not(.js) .bar::before{opacity:1}
 .bar a{text-decoration:none}
 .name{font-weight:600; font-stretch:112%; letter-spacing:-.01em; font-size:1.0625rem; padding:.6rem 0}
-.bar nav{display:flex; gap:clamp(1.4rem,2.6vw,2.4rem)}
+.bar nav{display:flex; gap:clamp(1.4rem,2.6vw,2.4rem); margin-left:auto}
+.bar .cv{display:grid; place-items:center; min-width:3.4rem; height:2.35rem; margin-left:clamp(0rem,.8vw,.8rem); border:1.5px solid rgb(224 246 237/.6); color:#fff; font-weight:600; transition:background .25s,color .25s,border-color .25s}
+.bar .cv:hover,.bar .cv:focus-visible{background:var(--mint); border-color:var(--mint); color:var(--deep)}
 .bar nav a{position:relative; padding:.65rem 0; color:#c4ded5; transition:color .2s}
 .bar nav a:hover,.bar nav a[aria-current]{color:#fff}
 .bar nav a[aria-current]::after{content:""; position:absolute; left:50%; bottom:.1rem; width:.5rem; height:.5rem; margin-left:-.25rem; border-radius:50%; background:var(--mint); box-shadow:0 0 0 .22rem rgb(224 246 237/.22); view-transition-name:mark}
@@ -245,6 +247,7 @@ text.q{fill:var(--mute)}
   .bar nav{position:fixed; inset:auto 0 0; height:calc(3.9rem + env(safe-area-inset-bottom,0px)); padding-bottom:env(safe-area-inset-bottom,0px); display:grid; grid-template-columns:repeat(4,1fr); gap:0; background:rgb(6 38 37/.95); border-top:1px solid #1c4a46}
   .bar nav a{display:grid; place-items:center; padding:0; font-size:.97rem} .bar nav a[aria-current]::after{bottom:auto; top:.45rem}
   .bar::before{-webkit-backdrop-filter:none; backdrop-filter:none; background:rgb(6 38 37/.95)}
+  .bar .cv{height:2.2rem; margin-left:auto; position:relative} .bar .cv::after{content:""; position:absolute; inset:-.45rem -.6rem}
   .dots{display:none}
   .shot{justify-content:flex-end; min-height:135svh; padding-bottom:5.6rem}
   .shot .words,.first .words,.open .words{width:auto}
