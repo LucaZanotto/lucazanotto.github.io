@@ -8,6 +8,7 @@ const NODES = { // name and place in space
 };
 // on a phone every name gets a height of its own, so that no two of them meet
 if (!wide.matches) for (const [k, x, y] of [['connect', -.20, .47], ['field', .22, .34], ['vendors', -.33, .20], ['value', .32, .12], ['all', -.02, -.02], ['scout', -.29, -.16], ['rules', .30, -.24], ['platform', -.04, -.42]]) { NODES[k][1][0] = x; NODES[k][1][1] = y; NODES[k][2] *= .82; }
+if (document.documentElement.lang === 'it') for (const [k, t] of [['connect', 'Dal sintomo alla riparazione'], ['field', 'Forza vendita'], ['value', 'Dove serve l’AI'], ['rules', 'Regole per dati e AI'], ['platform', 'Piattaforma dati in cloud'], ['vendors', 'Software vendor']]) NODES[k][0] = t;
 const LINKS = [['all', 'rules'], ['all', 'value'], ['all', 'connect'], ['all', 'field'], ['all', 'platform'], ['all', 'scout'], ['all', 'vendors'], ['connect', 'field'], ['field', 'value'], ['value', 'rules'], ['rules', 'platform'], ['vendors', 'scout'], ['vendors', 'connect']];
 const ids = Object.keys(NODES), graph = { nodes: ids.map(k => ({ p: NODES[k][1], r: NODES[k][2] })), edges: LINKS.map(([a, b]) => [ids.indexOf(a), ids.indexOf(b)]) };
 // small unnamed points around each project

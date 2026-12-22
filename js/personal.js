@@ -9,7 +9,7 @@ if (stage) { stage.time = 12; stage.step(0, true); canvas.classList.add('on'); s
 
 /* fourteen real beats of the chosen class, and their average drawn on top */
 const el = document.getElementById('beat'), tabs = document.getElementById('beat-tabs'), c = el.getContext('2d'); let k = 0, t0 = 0, id = 0;
-const btn = CLASSES.map((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q.n; b.addEventListener('click', () => pick(i)); tabs.append(b); return b; });
+const btn = CLASSES.map((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = document.documentElement.lang === 'it' ? ['Normale', 'Sopraventricolare', 'Ventricolare', 'Fusione', 'Altro'][i] : q.n; b.addEventListener('click', () => pick(i)); tabs.append(b); return b; });
 function draw(p) {
   const b = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), W = b.width, H = b.height; if (!W) return;
   if (el.width !== Math.round(W * d) || el.height !== Math.round(H * d)) { el.width = Math.round(W * d); el.height = Math.round(H * d); } c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);

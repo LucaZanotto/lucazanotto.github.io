@@ -9,6 +9,13 @@ const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 document.querySelectorAll('.draw').forEach(el => seen.observe(el));
 if (calm) document.querySelectorAll('svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
 
+// the other language opens at the same point of the same page
+const IT = root.lang === 'it', other = document.querySelector('.lang a'), PARTS = 'main section[id], main li[id], main .duo > div[id], #contact';
+if (other) {
+  other.addEventListener('click', () => { const p = [...document.querySelectorAll(PARTS)].filter(e => e.getBoundingClientRect().top < innerHeight * .4).at(-1); try { if (p) sessionStorage.setItem('place', JSON.stringify([p.id, Math.round(p.getBoundingClientRect().top)])); } catch (e) { /* storage may be off */ } });
+  try { const s = JSON.parse(sessionStorage.getItem('place')); sessionStorage.removeItem('place'); const e = s && document.getElementById(s[0]); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - s[1], behavior: 'instant' }); } catch (e) { /* storage may be off */ }
+}
+
 // chapter links follow the reading position
 const local = document.querySelector('.local');
 if (local) {
@@ -27,7 +34,7 @@ if (local) {
 const tiles = [...document.querySelectorAll('.tile')];
 if (tiles.length) {
   const box = document.createElement('dialog'); box.className = 'sheet'; box.setAttribute('aria-labelledby', 'sheet-title');
-  box.innerHTML = '<div class="in"><div class="panel"></div><div class="txt"><div class="ctl"><div><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button></div><button type="button" data-close>Close</button></div><div class="words2"></div></div></div>';
+  box.innerHTML = '<div class="in"><div class="panel"></div><div class="txt"><div class="ctl"><div><button type="button" data-go="-1">' + (IT ? 'Precedente' : 'Previous') + '</button><button type="button" data-go="1">' + (IT ? 'Successivo' : 'Next') + '</button></div><button type="button" data-close>' + (IT ? 'Chiudi' : 'Close') + '</button></div><div class="words2"></div></div></div>';
   document.body.append(box);
   const panel = box.querySelector('.panel'), words = box.querySelector('.words2'); let at = 0;
   const fill = i => {

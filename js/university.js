@@ -2,7 +2,7 @@
 import { createStage, calm } from './stage.js';
 import { scene } from './scene.js';
 import { joint, leg, hipY, STRIDE } from './gait.js';
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), IT = document.documentElement.lang === 'it';
 
 /* ---------- walker and curves ---------- */
 const wide = matchMedia('(min-width:861px)'), box = $('#curves'), canvas = $('#stage'), button = $('#play');
@@ -23,7 +23,7 @@ let stage = null;
 try { stage = createStage(canvas, { start: POSE[wide.matches], tick: s => { Object.assign(s.aim, POSE[wide.matches], wide.matches ? null : { ...s.fit($('.gap'), 1.12, .9), sx: .14 }); show(s.phase); } }); } catch (e) { console.warn(e); }
 if (stage) {
   stage.phase = 64; stage.step(0, true); canvas.classList.add('on'); stage.turnable($('.open'));
-  const label = () => { button.textContent = stage.playing ? 'Pause' : 'Play'; }; label();
+  const label = () => { button.textContent = stage.playing ? (IT ? 'Pausa' : 'Pause') : (IT ? 'Avvia' : 'Play'); }; label();
   button.addEventListener('click', () => { stage.playing = !stage.playing; label(); });
   const scrub = e => {
     const r = [...box.querySelectorAll('svg')].map(s => s.getBoundingClientRect()).reduce((m, r) => Math.abs(e.clientX - (r.left + r.width / 2)) < Math.abs(e.clientX - (m.left + m.width / 2)) ? r : m);
@@ -74,9 +74,9 @@ if (stage) {
       c.fillStyle = 'rgba(224,246,237,.07)'; c.fillRect(X(.6), H * .14, X(1) - X(.6), H * .64); line(c, [[X(0), H * .78], [X(1), H * .78]], '#4d9f91');
       const top = Y(62), low = Y(4), x = X(.72) + W * .115; line(c, [[X(.72), top], [x + 6, top]], '#fff', 1.2, [3, 5]); line(c, [[X(.4), low], [x + 6, low]], '#fff', 1.2, [3, 5]); line(c, [[x, top + 5], [x, low - 5]], '#fff', 1.8);
       for (const [y, d] of [[top, 1], [low, -1]]) line(c, [[x - 5, y + 9 * d], [x, y + 3 * d], [x + 5, y + 9 * d]], '#fff', 1.8);
-      c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText('how much', x + 12, (top + low) / 2 - 4); c.fillText('it moves', x + 12, (top + low) / 2 + font * 1.05);
-      c.textAlign = 'center'; c.fillText('foot in the air', X(.8), H * .78 + font * 1.6); c.fillText('foot on the ground', X(.3), H * .78 + font * 1.6);
-      const a = Y(joint.knee(66)), b = Y(joint.knee(72) * .74); c.textAlign = 'right'; c.fillText('right', X(.62), Y(joint.knee(66.5))); c.fillStyle = CORAL; c.fillText('left', X(.535), Y(joint.knee(64) * .74));
+      c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(IT ? 'quanto' : 'how much', x + 12, (top + low) / 2 - 4); c.fillText(IT ? 'si muove' : 'it moves', x + 12, (top + low) / 2 + font * 1.05);
+      c.textAlign = 'center'; c.fillText(IT ? 'piede in aria' : 'foot in the air', X(.8), H * .78 + font * 1.6); c.fillText(IT ? 'piede a terra' : 'foot on the ground', X(.3), H * .78 + font * 1.6);
+      const a = Y(joint.knee(66)), b = Y(joint.knee(72) * .74); c.textAlign = 'right'; c.fillText(IT ? 'destra' : 'right', X(.62), Y(joint.knee(66.5))); c.fillStyle = CORAL; c.fillText(IT ? 'sinistra' : 'left', X(.535), Y(joint.knee(64) * .74));
     }
     if (mix[2] > .01) { // groups
       c.globalAlpha = mix[2] * .9; [[.30, .36, '#e0f6ed'], [.43, .67, CORAL], [.70, .33, IOD], [.60, .66, '#4d9f91']].forEach(([x, y, q]) => { c.strokeStyle = q; c.lineWidth = 1.4; c.setLineDash([2, 7]); c.beginPath(); c.ellipse(W * x, H * y, W * .125, H * .165, 0, 0, 7); c.stroke(); c.setLineDash([]); });
@@ -120,6 +120,6 @@ if (stage) {
     const x0 = W * .60, x1 = W * .95, y0 = H * .72, y1 = H * .26, X = u => x0 + (x1 - x0) * u, Y = v => y0 - v / 44 * (y0 - y1); line([[x0, y0 + dot], [x1, y0 + dot]], PALE, 2);
     const curve = to => { const n = Math.max(2, Math.ceil(to * 120)); return Array.from({ length: n }, (_, i) => { const u = i / (n - 1) * to, b = bend(u); return [X(u), Y(lift(b) + 3.2 * (u < .5 ? b / .36 : 0))]; }); };
     line(curve(1), PALE, 2); const now = curve(Math.max(.01, t)); line(now, TEAL, 3.4); disc(now.at(-1), dot * 1.5, INK);
-    c.fillStyle = INK; c.font = `400 ${f}px "LZ Sans",sans-serif`; c.textAlign = 'left'; c.fillText(W > 560 ? 'Angle between foot and floor' : 'Foot angle', x0, y1 - f * 1.1); c.textAlign = 'center'; if (W > 560) { c.fillText('two demi-pliés', X(.24), y0 + dot + f * 1.7); c.fillText('grand plié', X(.74), y0 + dot + f * 1.7); }
+    c.fillStyle = INK; c.font = `400 ${f}px "LZ Sans",sans-serif`; c.textAlign = 'left'; c.fillText(W > 560 ? (IT ? 'Angolo tra piede e pavimento' : 'Angle between foot and floor') : (IT ? 'Angolo del piede' : 'Foot angle'), x0, y1 - f * 1.1); c.textAlign = 'center'; if (W > 560) { c.fillText(IT ? 'due demi-plié' : 'two demi-pliés', X(.24), y0 + dot + f * 1.7); c.fillText('grand plié', X(.74), y0 + dot + f * 1.7); }
   });
 }
